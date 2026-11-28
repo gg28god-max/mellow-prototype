@@ -441,7 +441,8 @@
       items.forEach((it) => { const q = /^(\d+)\s+(\S+)/.exec(it.next || ""); if (!q) return; const mo = MONTHS.indexOf(q[2]); if (mo < 0 || (it.per === "an" && mo !== m)) return; const d = Math.min(+q[1], dim); (byDay[d] = byDay[d] || []).push(it); });
       const days = Object.keys(byDay).map(Number).sort((a, b) => a - b);
       const sel = byDay[S.cal.sel] ? S.cal.sel : 0;
-      const list = sel ? byDay[sel] : days.flatMap((d) => byDay[d].map((it) => ({ ...it, _d: d })));
+      const yearly = items.filter((it) => it.per === "an");
+      const list = sel ? byDay[sel] : days.flatMap((d) => byDay[d].filter((it) => it.per !== "an").map((it) => ({ ...it, _d: d })));
       const total = days.reduce((a, d) => a + byDay[d].reduce((t, it) => t + it.price, 0), 0), count = days.reduce((a, d) => a + byDay[d].length, 0);
       const f = (n) => n.toFixed(2).replace(".", ",");
       let cells = "";
@@ -451,14 +452,19 @@
         cells += it.length ? `<button type="button" class="cd has${sel === d ? " on" : ""}" data-cald="${d}" aria-pressed="${sel === d}" aria-label="${d} ${MN[m]} : ${it.map((x) => x.name).join(", ")}"><b>${d}</b><span class="cls">${lg}</span></button>` : `<span class="cd" aria-label="${d} ${MN[m]}"><b>${d}</b></span>`;
       }
       const sub2 = (it) => it.id === "adobe" && S.adobe === "pending" ? "Annulation en cours" : it.trial ? "Essai gratuit" : it.per === "an" ? "Une fois par an" : "Chaque mois";
-      const hd = sel ? sel + " " + MN[m] : "À venir";
+      const hd = sel ? sel + " " + MN[m] : "Ce mois-ci";
       return { tabs: "calendar", html: `
       <h1 class="title a" data-t style="top:76px;left:28px;line-height:40px">Calendrier</h1>
       <div class="calhd a" data-t style="top:132px"><h2 class="sect">${MN[m]} ${y}</h2><span class="calnav"><button type="button" data-calm="-1" aria-label="Mois précédent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-calm="1" aria-label="Mois suivant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
       <p class="caltot a" data-t style="top:184px;left:28px"><b>${f(total)} $</b> à payer · <b>${count}</b> paiement${count > 1 ? "s" : ""}</p>
       <div class="calgrid a" data-t style="top:222px" role="group" aria-label="Calendrier de ${MN[m]} ${y}"><div class="cw" aria-hidden="true">${["L", "M", "M", "J", "V", "S", "D"].map((x) => `<span>${x}</span>`).join("")}</div><div class="cdays">${cells}</div></div>
-      ${(() => { const rows = Math.ceil((first + dim) / 7), gy = 222 + 24 + rows * 58 + 24; return `${sectionWithCount(gy, hd, list.length)}
-      ${list.length ? "" : `<p class="fnone a" data-t style="top:${gy + 48}px;left:24px;width:342px;padding:0;text-align:center" role="status">Rien à payer ce mois-ci. Ajoute un abonnement pour voir tes prochains paiements ici.</p>`}
+      ${(() => {
+        const rows = Math.ceil((first + dim) / 7), ay = 222 + 24 + rows * 58 + 24, hasY = yearly.length > 0;
+        const gy = hasY ? ay + 46 + yearly.length * 108 + 14 : ay;
+        const yr = (it) => { const q = /^(\d+)\s+(\S+)/.exec(it.next || ""), mo = q ? MONTHS.indexOf(q[2]) : -1; return it.next + " " + (mo >= 0 && mo < 6 ? 2027 : 2026) + " · annuel"; };
+        return `${hasY ? `${sectionWithCount(ay, "Paiements annuels", yearly.length)}<ul>${yearly.map((it, i) => subRow(it, ay + 46 + i * 108, yr(it))).join("")}</ul>` : ""}
+      ${sectionWithCount(gy, hd, list.length)}
+      ${list.length ? "" : `<p class="fnone a" data-t style="top:${gy + 48}px;left:24px;width:342px;padding:0;text-align:center" role="status">${sel ? "Rien à payer ce jour-là." : "Rien d’autre à payer ce mois-ci."}</p>`}
       <ul>${list.map((it, i) => subRow(it, gy + 46 + i * 108, (sel ? "" : (it._d || "") + " " + MONTHS[m] + " · ") + sub2(it), { warn: it.id === "adobe" && S.adobe === "pending" })).join("")}</ul>`; })() }` };
     },
 
