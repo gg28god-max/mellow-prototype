@@ -996,21 +996,21 @@
     user: HI('<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>'),
   };
   const irow = (ico, html) => `<li><span class="hic" aria-hidden="true">${ico}</span><span>${html}</span></li>`;
+  const taskLogo = (t) => t.logo === "bank" ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>' : t.logo === "acrobat" ? LG("acrobat") : PRIME;
   function intro() {
-    overlay(`<div class="hhead"><span class="hbadge" aria-hidden="true">${HICO.flask}</span><div class="kicker">Test utilisateur · environ 10 minutes</div></div>
+    overlay(`<div class="hhead"><span class="hbadge" aria-hidden="true">${HICO.flask}</span><div class="kicker">Test utilisateur · 10 minutes</div></div>
       <h1>Merci de tester Mellow</h1>
-      <p class="lead">Mellow trouve tes abonnements et les annule pour toi.</p>
-      <div class="hcall"><span class="hic" aria-hidden="true">${HICO.info}</span><p><b>C’est un prototype.</b> Rien n’est réel et aucune vraie banque n’est connectée.</p></div>
-      <div class="hcall"><span class="hic" aria-hidden="true">${HICO.user}</span><p>On teste l’app, <b>pas toi</b>. Si c’est difficile, c’est l’app qui doit changer.</p></div>
-      <h2 class="hsub">Ce qui t’attend</h2>
-      <ul class="hlist">${irow(HICO.tasks, "<b>3 petites tâches</b> à faire dans l’app.")}${irow(HICO.mic, "Dis à voix haute ce que tu penses, si tu peux.")}${irow(HICO.chat, "<b>Une question rapide</b> après chaque tâche.")}${irow(HICO.copy, "À la fin, copie tes résultats et envoie-les à la personne qui t’a invité.")}</ul>
+      <p class="lead">Tu vas faire <b>3 petites tâches</b> dans l’app.</p>
+      <ol class="mis" aria-label="Les 3 tâches">${TASKS.map((t, i) => `<li><span class="glogo" aria-hidden="true">${taskLogo(t)}</span><div><p class="glab">Tâche ${i + 1}</p><p class="gtxt">${t.goal}</p></div></li>`).join("")}</ol>
+      <h2 class="hsub">À savoir</h2>
+      <ul class="hlist">${irow(HICO.info, "<b>C’est un prototype.</b> Rien n’est réel. On teste l’app, <b>pas toi</b>.")}${irow(HICO.mic, "Dis à voix haute ce que tu penses, si tu peux.")}${irow(HICO.chat, "<b>Une question rapide</b> après chaque tâche.")}${irow(HICO.copy, "À la fin, copie tes résultats et envoie-les à la personne qui t’a invité.")}</ul>
       <p class="muted hpriv"><span aria-hidden="true">${HICO.lock}</span>Aucune donnée n’est envoyée ni enregistrée par ce site.</p>
       <button class="hbtn" data-h="next">Commencer</button>`);
   }
   function taskCard() {
     const task = TASKS[H.idx];
     overlay(`<div class="kicker">Tâche ${H.idx + 1} sur 3</div><div class="tsegs" role="img" aria-label="Tâche ${H.idx + 1} sur 3">${[0, 1, 2].map((i) => `<i class="${i < H.idx ? "done" : i === H.idx ? "on" : ""}"></i>`).join("")}</div><h1>${task.short}</h1>
-      <section class="goal" aria-label="Ta mission"><span class="glogo" aria-hidden="true">${task.logo === "bank" ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>' : task.logo === "acrobat" ? LG("acrobat") : PRIME}</span><div><p class="glab">Ta mission</p><p class="gtxt">${task.goal}</p></div></section>
+      <section class="goal" aria-label="Ta tâche"><span class="glogo" aria-hidden="true">${taskLogo(task)}</span><div><p class="glab">Ta tâche</p><p class="gtxt">${task.goal}</p></div></section>
       <p class="task-text">${task.text}</p>
       <p class="muted tnext">${H.idx < 2 ? `Après celle-ci, il reste ${2 - H.idx} tâche${H.idx === 0 ? "s" : ""}. On te les montre une à la fois.` : "C’est la dernière tâche."}</p>
       <p class="muted">Le chronomètre démarre quand tu touches le bouton. Touche la pastille 1/3 en haut pour relire la consigne.</p>
