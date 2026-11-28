@@ -1182,3 +1182,8 @@ textarea.out{width:100%;min-height:130px;border-radius:12px;border:1px solid #dd
 .notif b{font:600 16px/22px Inter;margin-top:0}
 .notif .msg{font:400 14px/20px Inter;color:#d6dad8;margin-top:6px}
 .notif .act{display:block;font:500 13px/18px Inter;color:var(--mint);margin-top:10px}
+
+/* Task-done interstitial (tester overlay) */
+.harness .donebadge{width:64px;height:64px;border-radius:20px;background:#141414;color:#fff;display:grid;place-items:center;flex:none}
+.harness .body{font:400 17px/26px Inter;color:#333;margin:0}
+.harness .donebadge{margin-bottom:14px}.harness .donebadge+.kicker+h1{margin:4px 0 8px}

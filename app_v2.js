@@ -1032,7 +1032,17 @@
     H.results[H.idx] = { id: task.id, ok, time, taps: H.taps, marks: H.marks[task.id] || {}, notif: task.id === "T2" ? H.notifUsed : undefined, seq: null };
     taskbar(false);
     $("notif-layer").innerHTML = "";
-    setTimeout(() => seqCard(ok), ok ? 900 : 0);
+    setTimeout(() => doneCard(ok), ok ? 900 : 0);
+  }
+  // Between the task and the rating question: tell the tester this task is over and what comes next.
+  function doneCard(ok) {
+    const n = H.idx + 1, last = n === TASKS.length;
+    overlay(`<div class="donebadge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="kicker">Tâche ${n} sur ${TASKS.length}</div>
+      <h1>${ok ? "Tâche " + n + " terminée" : "On passe à la suite"}</h1>
+      <p class="body">${ok ? "Bien joué." : "Pas de souci, ça aide quand même."} Une question rapide sur cette tâche, puis ${last ? "c’est fini." : "on passe à la tâche " + (n + 1) + "."}</p>
+      <button class="hbtn" data-h="done">Continuer</button>`);
+    H.lastOk = ok;
   }
   function seqCard(ok) {
     overlay(`<div class="kicker">Tâche ${H.idx + 1} · ${ok ? "réussie" : "abandonnée"}</div>
@@ -1075,6 +1085,7 @@
       $("harness-layer").querySelector('[data-h="afterseq"]').disabled = false;
       return;
     }
+    if (action === "done") return seqCard(H.lastOk);
     if (action === "afterseq") { H.idx++; return H.idx < TASKS.length ? taskCard() : summary(); }
     if (action === "copy") {
       const ta = $("out"); ta.select();
