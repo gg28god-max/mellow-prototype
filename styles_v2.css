@@ -1187,3 +1187,12 @@ textarea.out{width:100%;min-height:130px;border-radius:12px;border:1px solid #dd
 .harness .donebadge{width:64px;height:64px;border-radius:20px;background:#141414;color:#fff;display:grid;place-items:center;flex:none}
 .harness .body{font:400 17px/26px Inter;color:#333;margin:0}
 .harness .donebadge{margin-bottom:14px}.harness .donebadge+.kicker+h1{margin:4px 0 8px}
+
+/* Task card: a clear mission block (logo + one-line goal) above the longer brief */
+.harness .goal{display:flex;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:16px;margin-top:4px;border:1px solid #e4dfd3}
+.harness .glogo{flex:none;width:60px;height:60px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #e4dfd3;display:grid;place-items:center;color:#141414}
+.harness .glogo img{width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;background:#fff;border-radius:0}
+.harness .glab{font:700 11px/14px Inter;letter-spacing:.12em;text-transform:uppercase;color:#7a5b2c;margin:0 0 3px}
+.harness .gtxt{font:600 22px/26px Inter;letter-spacing:-.02em;color:#141414;margin:0}
+.harness .task-text{background:none;padding:0;font:400 17px/25px Inter;color:#333;margin-top:2px}
+.harness .tnext{font-size:14px}

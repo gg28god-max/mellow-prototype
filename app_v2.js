@@ -77,11 +77,11 @@
 
   // ---------- Test harness state ----------
   const TASKS = [
-    { id: "T1", short: "Connecter ta banque",
+    { id: "T1", short: "Connecter ta banque", goal: "Connecte ta banque", logo: "bank",
       text: "Tu viens de télécharger Mellow. Connecte ta banque (choisis celle que tu veux) et vérifie les frais que l’app a trouvés." },
-    { id: "T2", short: "Arrêter un abonnement",
+    { id: "T2", short: "Arrêter un abonnement", goal: "Annule Adobe Acrobat", logo: "acrobat",
       text: "Tu ne te sers plus d’Adobe Acrobat. Fais en sorte de ne plus payer pour cet abonnement." },
-    { id: "T3", short: "Trouver le paiement annuel",
+    { id: "T3", short: "Trouver le paiement annuel", goal: "Trouve ton paiement annuel", logo: "prime",
       text: "Tu veux savoir quand ton prochain gros paiement annuel va arriver. Trouve-le et ouvre-le." },
   ];
   const H = { idx: -1, running: false, start: 0, taps: 0, results: [], marks: {}, notifUsed: false };
@@ -1010,6 +1010,7 @@
   function taskCard() {
     const task = TASKS[H.idx];
     overlay(`<div class="kicker">Tâche ${H.idx + 1} sur 3</div><div class="tsegs" role="img" aria-label="Tâche ${H.idx + 1} sur 3">${[0, 1, 2].map((i) => `<i class="${i < H.idx ? "done" : i === H.idx ? "on" : ""}"></i>`).join("")}</div><h1>${task.short}</h1>
+      <section class="goal" aria-label="Ta mission"><span class="glogo" aria-hidden="true">${task.logo === "bank" ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>' : task.logo === "acrobat" ? LG("acrobat") : PRIME}</span><div><p class="glab">Ta mission</p><p class="gtxt">${task.goal}</p></div></section>
       <p class="task-text">${task.text}</p>
       <p class="muted tnext">${H.idx < 2 ? `Après celle-ci, il reste ${2 - H.idx} tâche${H.idx === 0 ? "s" : ""}. On te les montre une à la fois.` : "C’est la dernière tâche."}</p>
       <p class="muted">Le chronomètre démarre quand tu touches le bouton. Touche la pastille 1/3 en haut pour relire la consigne.</p>
