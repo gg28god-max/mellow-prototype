@@ -915,7 +915,7 @@
   // ---------- Notification (Figma "18 Trial alert") ----------
   function showNotif() {
     if (S.adobe !== "active" || !S.toggles.alerts) return;
-    $("notif-layer").innerHTML = `<div class="ov"><button class="notif" data-notif aria-label="Notification Mellow : l’essai d’Adobe Acrobat se termine demain"><span class="app${DODO ? " dodo" : ""}" aria-hidden="true">${DODO ? '<img src="dodo/dodo-front.png" alt="">' : "M"}</span><span class="meta">Mellow · maintenant</span><b>L’essai d’Adobe Acrobat se termine demain</b><span class="msg">14,99 $/mois à partir du 4 déc. Touche pour l’annuler à ta place, ou le garder.</span></button></div>`;
+    $("notif-layer").innerHTML = `<div class="ov"><button class="notif" data-notif aria-label="Notification Mellow : l’essai d’Adobe Acrobat se termine demain"><span class="app${DODO ? " dodo" : ""}" aria-hidden="true">${DODO ? '<img src="dodo/dodo-front.png" alt="">' : "M"}</span><span class="meta"><span>Mellow</span><span>maintenant</span></span><b>L’essai d’Adobe Acrobat se termine demain</b><span class="msg">Dès le 4 déc. : 14,99 $/mois.</span><span class="act">Touche pour annuler ou garder</span></button></div>`;
   }
 
   // ---------- Events ----------
