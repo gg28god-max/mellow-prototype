@@ -1170,3 +1170,7 @@ textarea.out{width:100%;min-height:130px;border-radius:12px;border:1px solid #dd
 .pk-cust .pk-ic.plus{background:var(--mint);color:#06281d}
 .pk-cust{margin-top:14px}
 .pk .pk-top.pk-cust{margin-top:16px;margin-bottom:10px}
+
+/* Authorize button: plain white like every other primary action (was glowing dark) */
+.btn.authz{background:#fff;color:#000;border:0}
+.btn.authz:disabled{background:#fff;color:#000;opacity:.4}
