@@ -98,7 +98,7 @@
   const nav = (title, back) => `<header class="nav">${back ? `<button class="back" data-go="${back}" aria-label="Retour">${BACK_ICO}</button>` : ""}<h1>${esc(title)}</h1></header>`;
   const btn = (y, label, attrs, cls = "") => `<button class="btn ${cls}" ${B(y, 56)} ${attrs}>${label}</button>`;
   const link = (y, label, attrs, cls = "") => `<button class="link ${cls}" ${B(y, 28)} ${attrs}>${label}</button>`;
-  const metricVal = (val) => { const m = /^([\d\s\u00a0,.]+?)\s*\$(?:\/(\w+))?$/.exec(val); return m ? `<b>${m[1].trim()}</b><small>$ CAD${m[2] ? " /" + m[2] : ""}</small>` : esc(val); };
+  const metricVal = (val) => { const m = /^([\d\s\u00a0,.]+?)\s*\$(?:\/(\w+))?$/.exec(val); if (m && window.LANG === "en") return `<b>$${m[1].trim().replace(",", ".")}</b><small>CAD${m[2] ? " /" + ({ mois: "mo", an: "yr" }[m[2]] || m[2]) : ""}</small>`; return m ? `<b>${m[1].trim()}</b><small>$ CAD${m[2] ? " /" + m[2] : ""}</small>` : esc(val); };
   const metric = (y, cap, val) => `<div class="metric a" ${T(y)}><div class="cap">${cap}</div><div class="val">${metricVal(val)}</div></div>`;
   const plaid = (y, bottom) => `<div class="plaid" ${bottom ? B(y, 32) : T(y)}>Sécurisé par <img class="plaidlogo" src="logos/v2/plaid.png" alt="Plaid"></div>`;
   const success = (y, confetti) => `<div class="success" ${T(y)} aria-hidden="true"><div class="g"></div><div class="ring"></div><div class="disc">${CHECK}</div>${confetti ? [["#b8f27c", 104, 4, 4, 12], ["#7fe8c8", 158, 40, 6, 6], ["#f6c76b", 170, 110, 4, 10], ["#f2607a", 30, 120, 6, 6], ["#4f9fb8", 36, 50, 4, 12], ["#fff", 58, 26, 6, 6], ["#f6c76b", 104, 182, 4, 10]].map(([c, x, yy, w, h]) => `<i class="c" style="background:${c};left:${x}px;top:${yy}px;width:${w}px;height:${h}px"></i>`).join("") : ""}</div>`;
@@ -304,7 +304,7 @@
       return { strong: "calm", pin: `<div class="pin"><div class="cta-fade pinfade" aria-hidden="true"></div><button class="btn pinbtn" data-go="${left ? "review" : "wallet"}">${left ? "Continuer" : "Voir mes abonnements"}</button><p class="fine pintxt">Rien n’est annulé sans ton accord.</p></div>`, html: `
       <span class="tck a" data-t style="top:84px;left:28px" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <h1 class="title a" data-t style="top:76px;left:68px;line-height:40px">Analyse terminée</h1>
-      <section class="metric mvc a" ${T(132)} aria-label="Total mensuel"><h2 class="fnd"><span>Abonnements</span><b>${n}</b></h2><div class="cost"><span>Par mois</span><b>${SCAN_TOTAL}<small>$</small></b></div><i class="vdiv" aria-hidden="true"></i></section>
+      <section class="metric mvc a" ${T(132)} aria-label="Total mensuel"><h2 class="fnd"><span>Abonnements</span><b>${n}</b></h2><div class="cost"><span>Par mois</span><b>${window.LANG === "en" ? `<small class="pre">$</small>${SCAN_TOTAL}` : `${SCAN_TOTAL}<small>$</small>`}</b></div><i class="vdiv" aria-hidden="true"></i></section>
       ${left ? `<div class="row todo a" ${T(276)} role="status"><span class="logo gic" aria-hidden="true">${QMARK}</span><span class="t">${left} paiement${left > 1 ? "s" : ""} à confirmer</span><span class="s warn">On n’est pas sûr de leur nom</span></div>` : `<p class="a hintline" data-t style="top:300px;left:28px">Tout est vérifié.</p>`}
       <div class="pinspace" data-t style="top:420px;height:150px" aria-hidden="true"></div>` }; },
 
@@ -456,8 +456,8 @@
       return { tabs: "calendar", html: `
       <h1 class="title a" data-t style="top:76px;left:28px;line-height:40px">Calendrier</h1>
       <div class="calhd a" data-t style="top:132px"><h2 class="sect">${MN[m]} ${y}</h2><span class="calnav"><button type="button" data-calm="-1" aria-label="Mois précédent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-calm="1" aria-label="Mois suivant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
-      <p class="caltot a" data-t style="top:184px;left:28px"><b>${f(total)} $</b> à payer · <b>${count}</b> paiement${count > 1 ? "s" : ""}</p>
-      <div class="calgrid a" data-t style="top:222px" role="group" aria-label="Calendrier de ${MN[m]} ${y}"><div class="cw" aria-hidden="true">${["L", "M", "M", "J", "V", "S", "D"].map((x) => `<span>${x}</span>`).join("")}</div><div class="cdays">${cells}</div></div>
+      <p class="caltot a" data-t style="top:184px;left:28px"><b>${f(total)} $</b> à payer · <b>${count}</b> paiement${(window.LANG === "en" ? count !== 1 : count > 1) ? "s" : ""}</p>
+      <div class="calgrid a" data-t style="top:222px" role="group" aria-label="Calendrier de ${MN[m]} ${y}"><div class="cw" aria-hidden="true">${(window.LANG === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["L", "M", "M", "J", "V", "S", "D"]).map((x) => `<span>${x}</span>`).join("")}</div><div class="cdays">${cells}</div></div>
       ${(() => {
         const rows = Math.ceil((first + dim) / 7), ay = 222 + 24 + rows * 58 + 24, hasY = yearly.length > 0;
         const gy = hasY ? ay + 46 + yearly.length * 108 + 14 : ay;
@@ -997,6 +997,12 @@
   };
   const irow = (ico, html) => `<li><span class="hic" aria-hidden="true">${ico}</span><span>${html}</span></li>`;
   const taskLogo = (t) => t.logo === "bank" ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>' : t.logo === "acrobat" ? LG("acrobat") : PRIME;
+  function langPick() {
+    overlay(`<div class="hhead"><span class="hbadge" aria-hidden="true">${HICO.flask}</span><div class="kicker">Mellow · Test · User test</div></div>
+      <h1>Choisis ta langue<br><span class="h1en">Choose your language</span></h1>
+      <p class="body">Le test et l’app seront dans cette langue.<br><span class="h1en">The test and the app will be in this language.</span></p>
+      <div class="langs" role="group" aria-label="Langue / Language"><button class="hbtn lang" data-h="lang" data-lang="fr"><span>Français</span></button><button class="hbtn lang" data-h="lang" data-lang="en"><span>English</span></button></div>`);
+  }
   function intro() {
     overlay(`<div class="hhead"><span class="hbadge" aria-hidden="true">${HICO.flask}</span><div class="kicker">Test utilisateur · 10 minutes</div></div>
       <h1>Merci de tester Mellow</h1>
@@ -1054,7 +1060,7 @@
   }
   function summary() {
     const rows = H.results.map((r) => `<tr><td>${r.id}</td><td>${r.ok ? "Oui" : "Non"}</td><td>${r.time} s</td><td>${r.taps}</td><td>${r.seq}/7</td></tr>`).join("");
-    const code = "MELLOW-TEST\n" + H.results.map((r) => `${r.id} | réussi: ${r.ok ? "oui" : "non"} | temps: ${r.time}s | touches: ${r.taps} | facilité: ${r.seq}/7` +
+    const code = "MELLOW-TEST (" + (window.LANG || "fr") + ")\n" + H.results.map((r) => `${r.id} | réussi: ${r.ok ? "oui" : "non"} | temps: ${r.time}s | touches: ${r.taps} | facilité: ${r.seq}/7` +
       (r.id === "T1" && r.marks.bank_connected ? ` | banque connectée à ${r.marks.bank_connected}s` : "") +
       (r.id === "T2" ? ` | notification utilisée: ${r.notif ? "oui" : "non"}` : "")).join("\n") + `\nappareil: ${window.innerWidth}x${window.innerHeight}`;
     overlay(`<div class="kicker">C’est terminé</div><h1>Merci, c’est très utile !</h1>
@@ -1086,6 +1092,7 @@
       $("harness-layer").querySelector('[data-h="afterseq"]').disabled = false;
       return;
     }
+    if (action === "lang") { window.setLang(el.dataset.lang); return intro(); }
     if (action === "done") return seqCard(H.lastOk);
     if (action === "afterseq") { H.idx++; return H.idx < TASKS.length ? taskCard() : summary(); }
     if (action === "copy") {
@@ -1150,5 +1157,5 @@
   if (new URLSearchParams(location.search).has("wallet")) { S.screen = "wallet"; S.accts = ["chq", "sav", "visa", "mc"]; S.bank = S.bank || BANKS[0]; }
   render();
   fit();
-  if (!demo) intro();
+  if (!demo) { if (window.LANG) intro(); else langPick(); }
 })();

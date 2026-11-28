@@ -1204,3 +1204,11 @@ textarea.out{width:100%;min-height:130px;border-radius:12px;border:1px solid #dd
 .harness .mis .glogo svg{width:26px;height:26px}
 .harness .mis .gtxt{font-size:18px;line-height:22px}
 .harness .hlist .hic{width:28px;height:28px;border-radius:14px}
+
+/* Language picker */
+.harness .h1en{color:#7a5b2c;font-weight:600}
+.harness .langs{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.harness .hbtn.lang{margin-top:0;background:#fff;color:#141414;border:1.5px solid #141414;height:64px;line-height:64px;font:600 20px/64px Inter}
+.harness .hbtn.lang:active{background:#141414;color:#fff}
+
+.metric.mvc .cost b small.pre{margin:0 3px 0 0}
